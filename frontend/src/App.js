@@ -118,6 +118,7 @@ function AppContent() {
             <Route path="/battle-demo" element={<LiveBattleDemoPage />} />
             <Route path="/feed-demo" element={<FeedDemoPage />} />
             <Route path="/grid-demo" element={<GridDemo />} />
+            <Route path="/crop-demo" element={<CropEditorDemo />} />
             <Route path="/test-fomo" element={<TestFOMO />} />
           </Routes>
 

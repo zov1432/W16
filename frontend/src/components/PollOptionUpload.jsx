@@ -37,7 +37,7 @@ const PollOptionUpload = ({
   const videoRef = useRef(null);
   const { toast } = useToast();
 
-  // Handle file selection
+  // Handle file selection - now opens crop editor
   const handleFileSelect = async (file) => {
     if (!file || disabled) return;
 
@@ -56,11 +56,20 @@ const PollOptionUpload = ({
       return;
     }
 
+    // Open crop editor for images and videos
+    setSelectedFile(file);
+    setShowCropEditor(true);
+  };
+
+  // Handle crop completion
+  const handleCropComplete = async (croppedFile, originalFile) => {
+    setShowCropEditor(false);
+    setSelectedFile(null);
     setIsUploading(true);
 
     try {
       const result = await uploadService.uploadFile(
-        file,
+        croppedFile,
         'poll_option',
         (progress) => {
           console.log(`Upload progress: ${progress}%`);
@@ -83,8 +92,8 @@ const PollOptionUpload = ({
       onMediaSelect(mediaObject);
 
       toast({
-        title: "Archivo subido",
-        description: `${file.name} se subió exitosamente`,
+        title: "Archivo procesado y subido",
+        description: `${originalFile.name} se procesó y subió exitosamente`,
       });
 
     } catch (error) {
@@ -98,6 +107,12 @@ const PollOptionUpload = ({
     } finally {
       setIsUploading(false);
     }
+  };
+
+  // Handle crop cancel
+  const handleCropCancel = () => {
+    setShowCropEditor(false);
+    setSelectedFile(null);
   };
 
   // Handle drag events

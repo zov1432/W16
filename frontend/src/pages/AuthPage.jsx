@@ -461,6 +461,11 @@ const RegisterPage = ({ onSwitchToLogin }) => {
           title: "¡Bienvenido!",
           description: `${result.user.display_name}, tu cuenta ha sido creada exitosamente`,
         });
+        
+        // Force navigation to feed after successful registration
+        setTimeout(() => {
+          window.location.href = '/feed';
+        }, 1000);
       } else {
         toast({
           title: "Error al registrarse",

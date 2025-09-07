@@ -120,6 +120,20 @@ class PasswordChange(BaseModel):
 class UserSettings(BaseModel):
     is_public: Optional[bool] = None
     allow_messages: Optional[bool] = None
+    
+    # Account privacy
+    require_follow_approval: Optional[bool] = None
+    
+    # Notification preferences
+    notifications_followers: Optional[bool] = None
+    notifications_mentions: Optional[bool] = None
+    notifications_comments: Optional[bool] = None
+    notifications_likes: Optional[bool] = None
+    
+    # Data and search preferences
+    searchable_by_engines: Optional[bool] = None
+    allow_analytics: Optional[bool] = None
+    sync_contacts: Optional[bool] = None
 
 # =============  SECURITY MODELS =============
 

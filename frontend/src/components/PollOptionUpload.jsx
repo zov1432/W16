@@ -384,6 +384,15 @@ const PollOptionUpload = ({
         className="hidden"
         disabled={disabled}
       />
+
+      {/* Crop Editor */}
+      <CropEditor
+        isOpen={showCropEditor}
+        onClose={handleCropCancel}
+        onCropComplete={handleCropComplete}
+        file={selectedFile}
+        initialAspectRatio="tiktok" // TikTok format for content creation
+      />
     </div>
   );
 };

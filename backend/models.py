@@ -45,6 +45,20 @@ class User(BaseModel):
     # Privacy settings
     is_public: bool = True
     allow_messages: bool = True
+    
+    # Account privacy
+    require_follow_approval: bool = False  # Private account - requires approval to follow
+    
+    # Notification preferences
+    notifications_followers: bool = True   # Notify on new followers
+    notifications_mentions: bool = True    # Notify when mentioned
+    notifications_comments: bool = True    # Notify on comments
+    notifications_likes: bool = True       # Notify on likes
+    
+    # Data and search preferences
+    searchable_by_engines: bool = True     # Allow search engines to index profile
+    allow_analytics: bool = True           # Allow activity analytics
+    sync_contacts: bool = False            # Sync with phone contacts
     # OAuth fields
     oauth_provider: Optional[str] = None  # "google", "facebook", etc.
     oauth_id: Optional[str] = None

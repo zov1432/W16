@@ -296,6 +296,15 @@ const AvatarUpload = ({
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Crop Editor */}
+      <CropEditor
+        isOpen={showCropEditor}
+        onClose={handleCropCancel}
+        onCropComplete={handleCropComplete}
+        file={selectedFile}
+        initialAspectRatio="instagram" // Square format for avatars
+      />
     </div>
   );
 };

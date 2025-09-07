@@ -39,7 +39,15 @@ const SettingsPage = () => {
     if (user) {
       setSettings({
         is_public: user.is_public ?? true,
-        allow_messages: user.allow_messages ?? true
+        allow_messages: user.allow_messages ?? true,
+        require_follow_approval: user.require_follow_approval ?? false,
+        notifications_followers: user.notifications_followers ?? true,
+        notifications_mentions: user.notifications_mentions ?? true,
+        notifications_comments: user.notifications_comments ?? true,
+        notifications_likes: user.notifications_likes ?? true,
+        searchable_by_engines: user.searchable_by_engines ?? true,
+        allow_analytics: user.allow_analytics ?? true,
+        sync_contacts: user.sync_contacts ?? false
       });
     }
   }, [user]);

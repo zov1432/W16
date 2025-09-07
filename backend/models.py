@@ -86,6 +86,20 @@ class UserResponse(BaseModel):
     last_login: Optional[datetime] = None
     is_public: bool
     allow_messages: bool
+    
+    # Account privacy
+    require_follow_approval: bool
+    
+    # Notification preferences
+    notifications_followers: bool
+    notifications_mentions: bool
+    notifications_comments: bool
+    notifications_likes: bool
+    
+    # Data and search preferences
+    searchable_by_engines: bool
+    allow_analytics: bool
+    sync_contacts: bool
 
 class Token(BaseModel):
     access_token: str

@@ -36,7 +36,7 @@ const AvatarUpload = ({
 
   const config = sizeConfig[size] || sizeConfig.lg;
 
-  // Handle file selection
+  // Handle file selection - now opens crop editor
   const handleFileSelect = (file) => {
     if (!file) return;
 
@@ -55,15 +55,31 @@ const AvatarUpload = ({
       return;
     }
 
-    // Create preview
+    // Open crop editor with selected file
+    setSelectedFile(file);
+    setShowCropEditor(true);
+  };
+
+  // Handle crop completion
+  const handleCropComplete = (croppedFile, originalFile) => {
+    setShowCropEditor(false);
+    setSelectedFile(null);
+    
+    // Create preview from cropped file
     const reader = new FileReader();
     reader.onload = (e) => {
       setPreview(e.target.result);
     };
-    reader.readAsDataURL(file);
+    reader.readAsDataURL(croppedFile);
 
-    // Upload file
-    uploadAvatar(file);
+    // Upload cropped file
+    uploadAvatar(croppedFile);
+  };
+
+  // Handle crop cancel
+  const handleCropCancel = () => {
+    setShowCropEditor(false);
+    setSelectedFile(null);
   };
 
   // Upload avatar

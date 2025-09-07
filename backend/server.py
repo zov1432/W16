@@ -1736,10 +1736,33 @@ async def update_settings(
     """Update user privacy settings"""
     update_fields = {}
     
+    # Basic privacy settings
     if settings_data.is_public is not None:
         update_fields["is_public"] = settings_data.is_public
     if settings_data.allow_messages is not None:
         update_fields["allow_messages"] = settings_data.allow_messages
+        
+    # Account privacy
+    if settings_data.require_follow_approval is not None:
+        update_fields["require_follow_approval"] = settings_data.require_follow_approval
+        
+    # Notification preferences
+    if settings_data.notifications_followers is not None:
+        update_fields["notifications_followers"] = settings_data.notifications_followers
+    if settings_data.notifications_mentions is not None:
+        update_fields["notifications_mentions"] = settings_data.notifications_mentions
+    if settings_data.notifications_comments is not None:
+        update_fields["notifications_comments"] = settings_data.notifications_comments
+    if settings_data.notifications_likes is not None:
+        update_fields["notifications_likes"] = settings_data.notifications_likes
+        
+    # Data and search preferences
+    if settings_data.searchable_by_engines is not None:
+        update_fields["searchable_by_engines"] = settings_data.searchable_by_engines
+    if settings_data.allow_analytics is not None:
+        update_fields["allow_analytics"] = settings_data.allow_analytics
+    if settings_data.sync_contacts is not None:
+        update_fields["sync_contacts"] = settings_data.sync_contacts
     
     if not update_fields:
         raise HTTPException(status_code=400, detail="No settings to update")

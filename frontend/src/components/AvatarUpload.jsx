@@ -8,6 +8,7 @@ import { Button } from './ui/button';
 import { useToast } from '../hooks/use-toast';
 import { useAuth } from '../contexts/AuthContext';
 import uploadService from '../services/uploadService';
+import CropEditor from './CropEditor';
 import { cn } from '../lib/utils';
 
 const AvatarUpload = ({

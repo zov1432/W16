@@ -17,6 +17,7 @@ import AuthPage from './pages/AuthPage';
 import AudioDetailPage from './pages/AudioDetailPage';
 import SearchPage from './pages/SearchPage';
 import MomentsPage from './pages/MomentsPage';
+import CropEditorDemo from './pages/CropEditorDemo';
 import TestFOMO from './TestFOMO';
 import { Toaster } from './components/ui/toaster';
 import { createPoll } from './services/mockData';

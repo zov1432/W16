@@ -19,7 +19,15 @@ const SettingsPage = () => {
   
   const [settings, setSettings] = useState({
     is_public: true,
-    allow_messages: true
+    allow_messages: true,
+    require_follow_approval: false,
+    notifications_followers: true,
+    notifications_mentions: true,
+    notifications_comments: true,
+    notifications_likes: true,
+    searchable_by_engines: true,
+    allow_analytics: true,
+    sync_contacts: false
   });
   const [loading, setLoading] = useState(false);
   const [modalsOpen, setModalsOpen] = useState({
